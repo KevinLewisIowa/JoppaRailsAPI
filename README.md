@@ -19,8 +19,8 @@ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
 echo 'eval "$(rbenv init -)"' >> ~/.bashrc
 source ~/.bashrc
 
-rbenv install 3.1.2
-rbenv global 3.1.2
+rbenv install 3.4.13
+rbenv global 3.4.13
 
 gem install bundler
 
@@ -55,7 +55,7 @@ http://localhost:3000
 
 ## Requirements
 
-- Ruby 3.1.2
+- Ruby 3.4.13
 - Rails 6.1.4.7
 - PostgreSQL 14+
 - Node 18.10.0 for the Angular frontend if you are running the full app locally
@@ -72,7 +72,7 @@ sudo apt update
 sudo apt install -y build-essential curl git libssl-dev libyaml-dev libreadline-dev zlib1g-dev libpq-dev postgresql postgresql-contrib
 ```
 
-### 2) Install rbenv and Ruby 3.1.2
+### 2) Install rbenv and Ruby 3.4.13
 
 ```bash
 git clone https://github.com/rbenv/rbenv.git ~/.rbenv
@@ -81,12 +81,12 @@ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
 echo 'eval "$(rbenv init -)"' >> ~/.bashrc
 source ~/.bashrc
 
-rbenv install 3.1.2
-rbenv global 3.1.2
+rbenv install 3.4.13
+rbenv global 3.4.13
 ruby -v
 ```
 
-The project is pinned to Ruby 3.1.2 in the Gemfile and should be run with that version.
+The project is pinned to Ruby 3.4.13 in the Gemfile and `.ruby-version` and should be run with that version.
 
 ### 3) Install Bundler
 
