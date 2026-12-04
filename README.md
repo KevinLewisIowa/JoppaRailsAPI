@@ -56,7 +56,7 @@ http://localhost:3000
 ## Requirements
 
 - Ruby 3.4.13
-- Rails 6.1.4.7
+- Rails 8.1.4.1
 - PostgreSQL 14+
 - Node 18.10.0 for the Angular frontend if you are running the full app locally
 - Git
