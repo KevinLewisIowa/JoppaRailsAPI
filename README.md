@@ -1,34 +1,44 @@
 # Joppa Rails API
 
-This repository is the Rails API for the Joppa application.
+This is the Rails/PostgreSQL API used by the Joppa Angular frontend. It stores routes, camps, client records, route sessions, interactions, reports, inventory, and administration data.
 
-The project is intended to run in a standard local Linux development environment, using WSL2 on Windows when needed. It is not tied to AWS Cloud9, and Cloud9 should not be used as the long-term development platform.
+## Recommended setup
 
-## Quick start
+- Windows: use WSL2 with Ubuntu 22.04
+- Ruby: 3.1.4 (the version pinned in `Gemfile`)
+- Rails: 6.1
+- PostgreSQL: 14 or newer
+- Bundler: use the version compatible with the checkout and `Gemfile.lock`
 
-If you are setting up this project for the first time on a Windows machine, the simplest path is:
+Run Rails in WSL rather than from the Windows-side Ruby installation.
+
+### Install dependencies in Ubuntu/WSL
 
 ```bash
-# in Ubuntu/WSL
 sudo apt update
-sudo apt install -y build-essential curl git libssl-dev libyaml-dev libreadline-dev zlib1g-dev libpq-dev postgresql postgresql-contrib
+sudo apt install -y build-essential curl git libssl-dev libyaml-dev \
+  libreadline-dev zlib1g-dev libpq-dev postgresql postgresql-contrib
 
+# Recommended Ruby manager
 git clone https://github.com/rbenv/rbenv.git ~/.rbenv
 git clone https://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
 echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
 echo 'eval "$(rbenv init -)"' >> ~/.bashrc
 source ~/.bashrc
 
-rbenv install 3.1.2
-rbenv global 3.1.2
-
+rbenv install 3.1.4
+rbenv global 3.1.4
 gem install bundler
+```
 
+### Create the local databases
+
+```bash
 sudo service postgresql start
 sudo -u postgres psql
 ```
 
-Then inside PostgreSQL:
+In `psql`:
 
 ```sql
 CREATE USER joppa WITH PASSWORD 'joppa';
@@ -38,239 +48,128 @@ CREATE DATABASE workspace_test OWNER joppa;
 \q
 ```
 
-Then in the app directory:
+The credentials above are for local development only. Do not copy them into production configuration.
+
+### Install and initialize the app
 
 ```bash
-cd ~/JoppaRailsAPI
+cd /mnt/c/Users/wilso/source/repos/Joppa/JoppaRailsAPI
+# Windows filesystem performance or Ruby native-extension issues may make a
+# separate WSL checkout preferable; see docs/architecture.md.
+
 bundle install
-rails db:setup
-rails server -b 0.0.0.0 -p 3000
+bin/rails db:setup
 ```
 
-The API should start successfully on:
+`db:setup` creates the schema and loads `db/seeds.rb`. The seed file contains local sample data and creates a test admin account. Read the seed output for a generated temporary password; do not reuse real credentials or contact data in local fixtures.
 
-```text
-http://localhost:3000
-```
-
-## Requirements
-
-- Ruby 3.1.2
-- Rails 6.1.4.7
-- PostgreSQL 14+
-- Node 18.10.0 for the Angular frontend if you are running the full app locally
-- Git
-
-## Recommended developer setup
-
-Use WSL2 with Ubuntu 22.04 on Windows. This is the most reliable setup for Ruby and Postgres on a Windows machine.
-
-### 1) Install system dependencies
+### Run locally
 
 ```bash
-sudo apt update
-sudo apt install -y build-essential curl git libssl-dev libyaml-dev libreadline-dev zlib1g-dev libpq-dev postgresql postgresql-contrib
+bin/rails server -b 0.0.0.0 -p 3000
 ```
 
-### 2) Install rbenv and Ruby 3.1.2
+The API is normally available at `http://localhost:3000`.
+
+## Database configuration
+
+The default environment is defined in `config/database.yml`:
+
+| Rails environment | Database | Host/user |
+|---|---|---|
+| Development | `workspace_development` | `localhost` / `joppa` |
+| Test | `workspace_test` | `localhost` / `joppa` |
+| Production | `workspace_production` | `WORKSPACE_DATABASE_PASSWORD` |
+
+Production database configuration must use environment/secret management. Heroku-style deployments commonly provide `DATABASE_URL`.
+
+## Essential commands
 
 ```bash
-git clone https://github.com/rbenv/rbenv.git ~/.rbenv
-git clone https://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
-echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
-echo 'eval "$(rbenv init -)"' >> ~/.bashrc
-source ~/.bashrc
-
-rbenv install 3.1.2
-rbenv global 3.1.2
-ruby -v
+bin/rails routes                # list API routes
+bin/rails console               # inspect models and run safe debugging queries
+bin/rails db:migrate            # apply migrations
+bin/rails db:rollback           # rollback the latest migration
+bin/rails test                  # run the Rails test suite
+bin/rails test test/models      # run model tests
+bin/rails test test/controllers # run controller tests
 ```
 
-The project is pinned to Ruby 3.1.2 in the Gemfile and should be run with that version.
+After changing a migration or model relationship, run the focused test for that area before the full suite.
 
-### 3) Install Bundler
+## Authentication
+
+The API supports two authentication systems:
+
+- **Modern admin login:** `POST /admin_login` accepts `email` and `password`, and returns an `AdminToken`. Tokens expire after seven days and require no shared secret between users.
+- **Legacy shared login:** `GET /attemptLogin?passWrd=...` remains for volunteer compatibility and returns a shared `PassToken`.
+
+Send the token in `Authorization`:
+
+```http
+Authorization: Bearer <token>
+```
+
+For backward compatibility, a raw token is also accepted. `ApplicationController` rejects missing or invalid tokens and distinguishes expired tokens.
+
+Some administrative actions call `authorize_admin!` or `authorize_super_admin!` explicitly. The shared token is legacy compatibility code, not a role model.
+
+## API organization
+
+- `config/routes.rb` contains both generated REST resources and many explicit reporting/search endpoints.
+- `app/controllers/` contains endpoint logic. Controllers are often intentionally thin or intentionally report-oriented; some contain substantial SQL.
+- `app/models/` contains Active Record relationships and validations.
+- `db/migrate/` is the source of database evolution.
+- `db/schema.rb` is generated output.
+- `test/models/` and `test/controllers/` contain Rails tests (controller coverage is extensive).
+- `docs/` contains operational and domain-specific documentation.
+
+The main domain relationships are:
+
+1. A `Route` contains ordered `LocationCamp` records.
+2. A route run is represented by `RouteInstance`, with route and heat-route variants.
+3. `Client` records belong to an optional current camp and optionally to a household.
+4. `ClientInteraction` records attendance/service activity for a camp on a route run.
+5. Heater, tank, hose, and camping-equipment interactions track loans and returns.
+6. Requested items, goals, prayer needs, notes, pets, barriers, housing, and vital records are client-associated records.
+
+Use [docs/architecture.md](docs/architecture.md) for the detailed architecture and request paths.
+
+## Frontend integration
+
+The Angular app defaults to `http://localhost:3000/` in development. Start both projects for full-stack work:
 
 ```bash
-gem install bundler
-bundle -v
-```
+# Terminal 1
+cd /mnt/c/Users/wilso/source/repos/Joppa/JoppaRailsAPI
+bin/rails server -p 3000
 
-## PostgreSQL setup
-
-Start PostgreSQL:
-
-```bash
-sudo service postgresql start
-```
-
-Create the local database user and databases:
-
-```bash
-sudo -u postgres psql
-```
-
-Then run:
-
-```sql
-CREATE USER joppa WITH PASSWORD 'joppa';
-ALTER USER joppa WITH SUPERUSER;
-CREATE DATABASE workspace_development OWNER joppa;
-CREATE DATABASE workspace_test OWNER joppa;
-\q
-```
-
-## Local app configuration
-
-The app uses PostgreSQL with explicit credentials for development and test. Make sure the config file matches the following settings:
-
-```yaml
-default: &default
-  adapter: postgresql
-  encoding: unicode
-  template: template0
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-
-development:
-  <<: *default
-  database: workspace_development
-  username: joppa
-  password: joppa
-  host: localhost
-
-test:
-  <<: *default
-  database: workspace_test
-  username: joppa
-  password: joppa
-  host: localhost
-
-production:
-  <<: *default
-  database: workspace_production
-  username: workspace
-  password: <%= ENV['WORKSPACE_DATABASE_PASSWORD'] %>
-```
-
-If PostgreSQL is configured with peer authentication for local Unix socket connections, Rails may fail unless you use `host: localhost` and password authentication. This is the most reliable local setup for development.
-
-## Install app dependencies
-
-From the project root:
-
-```bash
-cd ~/JoppaRailsAPI
-bundle install
-```
-
-Set up the database:
-
-```bash
-rails db:setup
-```
-
-If needed:
-
-```bash
-rails db:create
-rails db:migrate
-rails db:seed
-```
-
-## Run the Rails API locally
-
-```bash
-rails server -b 0.0.0.0 -p 3000
-```
-
-The API will be available at:
-
-```text
-http://localhost:3000
-```
-
-## Angular frontend local testing
-
-The Angular frontend expects the API at the local Rails server when developing locally.
-
-In the frontend app, update the development environment to:
-
-```ts
-export const environment = {
-  production: false,
-  api_url: 'http://localhost:3000/'
-};
-```
-
-Then start the UI locally:
-
-```bash
-cd ~/JoppaTest
-npm install
+# Terminal 2
+cd C:\Users\wilso\source\repos\Joppa\JoppaTest
 npm run devStart
 ```
 
-This typically starts the Angular app on:
+The CORS initializer allows cross-origin development requests.
 
-```text
-http://localhost:4200
-```
+## Testing against remote environments
 
-## Heroku setup
+Do not run seed or destructive commands against test or production data unless the task explicitly authorizes it.
 
-The project historically used Heroku for both test and production deploys.
+Before debugging a remote Heroku environment:
 
-Install the Heroku CLI in WSL if you need to manage Heroku deployments or run migrations:
+- Confirm the frontend environment URL.
+- Confirm the Heroku app name.
+- Do not add credentials to source files.
+- Prefer read-only SQL/report checks first.
+- Never deploy or migrate a production app as a routine development action.
 
-```bash
-curl https://cli-assets.heroku.com/install-ubuntu.sh | sh
-heroku --version
-heroku login
-```
+## Deploy and migration checklist
 
-Add the remotes:
+1. Run the complete relevant Rails test set locally.
+2. Confirm migrations are reversible and work against a copy of the schema.
+3. Deploy to the test app first.
+4. Run migrations only with authorization.
+5. Verify login, route start/end, client service, and one reporting path.
+6. Document the deployment and record the migration.
 
-```bash
-git remote add testheroku https://git.heroku.com/joppa-api-test.git
-git remote add heroku https://git.heroku.com/joppa-api-prod.git
-```
-
-Check remotes:
-
-```bash
-git remote -v
-```
-
-Deploy to test:
-
-```bash
-git push testheroku main
-```
-
-Deploy to production:
-
-```bash
-git push heroku main
-```
-
-Run migrations:
-
-```bash
-heroku run rails db:migrate --app joppa-api-test
-heroku run rails db:migrate --app joppa-api-prod
-```
-
-## Useful commands
-
-```bash
-rails routes
-rails console
-bundle install
-spring stop
-```
-
-## Notes
-
-- Cloud9 is deprecated and should not be used for ongoing development.
-- WSL2 + Ubuntu is the preferred local setup for this project.
-- The app should be developed against the Ruby version pinned in the Gemfile, not necessarily the latest Ruby version available.
-- The Heroku CLI is useful when managing deploys, migrations, and remote app config, but local development should still happen in WSL with a local Rails API and local PostgreSQL.
+See [docs/admin-login-user-guide.md](docs/admin-login-user-guide.md) and [docs/vital-record-dashboard-auth-plan.md](docs/vital-record-dashboard-auth-plan.md) for feature-specific guidance.
