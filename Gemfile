@@ -1,13 +1,16 @@
 source 'https://rubygems.org'
 
-ruby '3.1.4'
+ruby '3.4.13'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem 'rails', '~> 6.1.4.1'
+gem 'base64'
+gem 'bigdecimal', '~> 3.1.0'
+gem 'mutex_m'
 # Use postgresql as the database for Active Record
-gem 'pg', '~> 1.2.3'
+gem 'pg', '~> 1.7.0'
 # Use Puma as the app server
-gem 'puma', '~> 5.5.2'
+gem 'puma', '~> 7.2.4'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 # gem 'jbuilder', '~> 2.5'
 # Use Redis adapter to run Action Cable in production

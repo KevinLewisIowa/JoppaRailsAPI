@@ -5,7 +5,7 @@ This is the Rails/PostgreSQL API used by the Joppa Angular frontend. It stores r
 ## Recommended setup
 
 - Windows: use WSL2 with Ubuntu 22.04
-- Ruby: 3.1.4 (the version pinned in `Gemfile`)
+- Ruby: 3.4.13 (the version pinned in `.ruby-version`)
 - Rails: 6.1
 - PostgreSQL: 14 or newer
 - Bundler: use the version compatible with the checkout and `Gemfile.lock`
@@ -26,8 +26,9 @@ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
 echo 'eval "$(rbenv init -)"' >> ~/.bashrc
 source ~/.bashrc
 
-rbenv install 3.1.4
-rbenv global 3.1.4
+rbenv install 3.4.13
+rbenv global 3.4.13
+
 gem install bundler
 ```
 
