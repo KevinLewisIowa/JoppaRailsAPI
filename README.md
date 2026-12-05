@@ -6,8 +6,10 @@ This is the Rails/PostgreSQL API used by the Joppa Angular frontend. It stores r
 
 - Windows: use WSL2 with Ubuntu 22.04
 - Ruby: 3.4.13 (the version pinned in `.ruby-version`)
-- Rails: 6.1
+- Rails: 8.1.4.1
 - PostgreSQL: 14 or newer
+- Node 18.10.0 for the Angular frontend, if running the full app locally
+- Git
 - Bundler: use the version compatible with the checkout and `Gemfile.lock`
 
 Run Rails in WSL rather than from the Windows-side Ruby installation.

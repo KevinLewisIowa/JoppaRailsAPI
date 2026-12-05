@@ -21,7 +21,7 @@ Bundler.require(*Rails.groups)
 
 module Workspace
   class Application < Rails::Application
-    # Initialize configuration defaults for originally generated Rails version.
+    # Keep legacy defaults during the Rails upgrade; review newer defaults separately.
     config.load_defaults 5.0
 
     # Configuration for the application, engines, and railties goes here.

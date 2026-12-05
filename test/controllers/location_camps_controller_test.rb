@@ -12,7 +12,7 @@ class LocationCampsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create location_camp" do
     assert_difference('LocationCamp.count') do
-      post location_camps_url, params: { location_camp: { is_active: @location_camp.is_active, location_id: @location_camp.location_id, name: @location_camp.name } }, as: :json
+      post location_camps_url, params: { location_camp: { is_active: @location_camp.is_active, location_id: @location_camp.location_id, name: @location_camp.name, route_id: @location_camp.route_id } }, as: :json
     end
 
     assert_response 201
@@ -24,7 +24,7 @@ class LocationCampsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update location_camp" do
-    patch location_camp_url(@location_camp), params: { location_camp: { is_active: @location_camp.is_active, location_id: @location_camp.location_id, name: @location_camp.name } }, as: :json
+    patch location_camp_url(@location_camp), params: { location_camp: { is_active: @location_camp.is_active, location_id: @location_camp.location_id, name: @location_camp.name, route_id: @location_camp.route_id } }, as: :json
     assert_response 200
   end
 
@@ -37,7 +37,7 @@ class LocationCampsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should paginate camp listing results" do
-    get '/getPaginatedCampListing', params: { page: 1, page_size: 1 }, as: :json
+    get '/getPaginatedCampListing', params: { page: 1, page_size: 1 }
 
     assert_response :success
     assert_equal 2, JSON.parse(response.body)['total']
@@ -54,7 +54,7 @@ class LocationCampsControllerTest < ActionDispatch::IntegrationTest
     )
     ClientDwelling.create!(client_id: client.id, dwelling: 'Tent')
 
-    get '/getClientsForCampSummary', params: { locationCampId: @location_camp.id }, as: :json
+    get '/getClientsForCampSummary', params: { locationCampId: @location_camp.id }
 
     assert_response :success
     result = JSON.parse(response.body).find { |item| item['id'] == client.id }
@@ -87,7 +87,7 @@ class LocationCampsControllerTest < ActionDispatch::IntegrationTest
     ClientDwelling.create!(client_id: client.id, dwelling: 'Tent')
     ClientPet.create!(client_id: client.id, pet_type: 'Dog', quantity: 2, food_requested: true)
 
-    get '/getRouteOverviewSummary', params: { routeId: route.id, heatRoute: true }, as: :json
+    get '/getRouteOverviewSummary', params: { routeId: route.id, heatRoute: true }
 
     assert_response :success
     response_body = JSON.parse(response.body)

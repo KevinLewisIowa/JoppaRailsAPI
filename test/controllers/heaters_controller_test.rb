@@ -12,7 +12,7 @@ class HeatersControllerTest < ActionDispatch::IntegrationTest
 
   test "should create heater" do
     assert_difference('Heater.count') do
-      post heaters_url, params: { heater: { heater_type_id: @heater.heater_type_id, serial_number: @heater.serial_number } }, as: :json
+      post heaters_url, params: { heater: { heater_status_id: @heater.heater_status_id, heater_type_id: @heater.heater_type_id, serial_number: @heater.serial_number } }, as: :json
     end
 
     assert_response 201
@@ -24,7 +24,7 @@ class HeatersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update heater" do
-    patch heater_url(@heater), params: { heater: { heater_type_id: @heater.heater_type_id, serial_number: @heater.serial_number } }, as: :json
+    patch heater_url(@heater), params: { heater: { heater_status_id: @heater.heater_status_id, heater_type_id: @heater.heater_type_id, serial_number: @heater.serial_number } }, as: :json
     assert_response 200
   end
 

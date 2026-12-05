@@ -3,7 +3,7 @@ source 'https://rubygems.org'
 ruby '3.4.13'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 6.1.4.1'
+gem 'rails', '~> 8.1.4'
 gem 'base64'
 gem 'bigdecimal', '~> 3.1.0'
 gem 'mutex_m'

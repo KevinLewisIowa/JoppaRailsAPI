@@ -12,7 +12,7 @@ class ClientsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create client" do
     assert_difference('Client.count') do
-      post clients_url, params: { client: { birthDate: @client.birthDate, isAfterCare: @client.isAfterCare, isVeteran: @client.isVeteran, joppaApartmentNumber: @client.joppaApartmentNumber, phone: @client.phone, preferredName: @client.preferredName, shoeSize: @client.shoeSize } }, as: :json
+      post clients_url, params: { client: { first_name: 'Created', last_name: 'Test', birth_date: @client.birth_date, is_aftercare: @client.is_aftercare, is_veteran: @client.is_veteran, joppa_apartment_number: @client.joppa_apartment_number, phone: @client.phone, preferred_name: @client.preferred_name, shoe_size: @client.shoe_size } }, as: :json
     end
 
     assert_response 201
@@ -24,7 +24,7 @@ class ClientsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update client" do
-    patch client_url(@client), params: { client: { birthDate: @client.birthDate, isAfterCare: @client.isAfterCare, isVeteran: @client.isVeteran, joppaApartmentNumber: @client.joppaApartmentNumber, phone: @client.phone, preferredName: @client.preferredName, shoeSize: @client.shoeSize } }, as: :json
+    patch client_url(@client), params: { client: { birth_date: @client.birth_date, is_aftercare: @client.is_aftercare, is_veteran: @client.is_veteran, joppa_apartment_number: @client.joppa_apartment_number, phone: @client.phone, preferred_name: @client.preferred_name, shoe_size: @client.shoe_size } }, as: :json
     assert_response 200
   end
 

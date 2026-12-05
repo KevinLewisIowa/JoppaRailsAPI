@@ -2,7 +2,7 @@ class Admin < ApplicationRecord
   has_secure_password
   has_many :admin_audit_logs, dependent: :destroy
 
-  enum role: { admin: 0, super_admin: 1 }
+  enum :role, { admin: 0, super_admin: 1 }
 
   validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :password_digest, presence: true, on: :create

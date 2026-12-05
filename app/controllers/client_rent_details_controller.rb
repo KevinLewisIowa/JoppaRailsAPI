@@ -4,7 +4,8 @@ class ClientRentDetailsController < ApplicationController
 
   def create
     client = Client.find(client_rent_detail_params[:client_id])
-    @client_rent_detail = client.build_client_rent_detail(client_rent_detail_params.except(:client_id))
+    @client_rent_detail = ClientRentDetail.new(client_rent_detail_params.except(:client_id))
+    @client_rent_detail.client = client
 
     if @client_rent_detail.save
       render json: @client_rent_detail, status: :created

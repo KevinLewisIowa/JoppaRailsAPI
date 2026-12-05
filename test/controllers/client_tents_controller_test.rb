@@ -12,7 +12,7 @@ class ClientTentsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create client_tent" do
     assert_difference('ClientTent.count') do
-      post client_tents_url, params: { client_tent: { client_id: @client_tent.client_id, condition: @client_tent.condition, date_given: @client_tent.date_given, given_by: @client_tent.given_by, notes: @client_tent.notes, rejected: @client_tent.rejected, setup_by: @client_tent.setup_by, type: @client_tent.type } }, as: :json
+      post client_tents_url, params: { client_tent: { client_id: @client_tent.client_id, condition: @client_tent.condition, date_given: @client_tent.date_given, given_by: @client_tent.given_by, notes: @client_tent.notes, rejected: @client_tent.rejected, setup_by: @client_tent.setup_by, tent_type: @client_tent.tent_type } }, as: :json
     end
 
     assert_response 201
@@ -24,7 +24,7 @@ class ClientTentsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update client_tent" do
-    patch client_tent_url(@client_tent), params: { client_tent: { client_id: @client_tent.client_id, condition: @client_tent.condition, date_given: @client_tent.date_given, given_by: @client_tent.given_by, notes: @client_tent.notes, rejected: @client_tent.rejected, setup_by: @client_tent.setup_by, type: @client_tent.type } }, as: :json
+    patch client_tent_url(@client_tent), params: { client_tent: { client_id: @client_tent.client_id, condition: @client_tent.condition, date_given: @client_tent.date_given, given_by: @client_tent.given_by, notes: @client_tent.notes, rejected: @client_tent.rejected, setup_by: @client_tent.setup_by, tent_type: @client_tent.tent_type } }, as: :json
     assert_response 200
   end
 

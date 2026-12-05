@@ -12,7 +12,7 @@ class ClientPetsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create client_pet" do
     assert_difference('ClientPet.count') do
-      post client_pets_url, params: { client_pet: { food_requested: @client_pet.food_requested, pet_type: @client_pet.pet_type, quantity: @client_pet.quantity } }, as: :json
+      post client_pets_url, params: { client_pet: { client_id: @client_pet.client_id, food_requested: @client_pet.food_requested, pet_type: @client_pet.pet_type, quantity: @client_pet.quantity } }, as: :json
     end
 
     assert_response 201
@@ -24,7 +24,7 @@ class ClientPetsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update client_pet" do
-    patch client_pet_url(@client_pet), params: { client_pet: { food_requested: @client_pet.food_requested, pet_type: @client_pet.pet_type, quantity: @client_pet.quantity } }, as: :json
+    patch client_pet_url(@client_pet), params: { client_pet: { client_id: @client_pet.client_id, food_requested: @client_pet.food_requested, pet_type: @client_pet.pet_type, quantity: @client_pet.quantity } }, as: :json
     assert_response 200
   end
 

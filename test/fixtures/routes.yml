@@ -1,11 +1,11 @@
 # Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  city: MyString
+  region: MyString
   name: MyString
   is_active: false
 
 two:
-  city: MyString
+  region: MyString
   name: MyString
   is_active: false

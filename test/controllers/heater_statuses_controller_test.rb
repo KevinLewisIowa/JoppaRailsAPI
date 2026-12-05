@@ -31,8 +31,7 @@ class HeaterStatusesControllerTest < ActionDispatch::IntegrationTest
   test "should destroy heater_status" do
     assert_difference('HeaterStatus.count', -1) do
       delete heater_status_url(@heater_status), as: :json
+      assert_response 204
     end
-
-    assert_response 204
   end
 end

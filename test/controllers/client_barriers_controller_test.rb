@@ -30,8 +30,7 @@ class ClientBarriersControllerTest < ActionDispatch::IntegrationTest
 
     get "/getClientBarrierRecordsByDate",
       params: { fromDate: "2024-02-01", toDate: "2024-02-01", pageSize: "1" },
-      headers: { "Authorization" => "Bearer barrier-records-shared-token" },
-      as: :json
+      headers: { "Authorization" => "Bearer barrier-records-shared-token" }
 
     assert_response :success
     first_page = JSON.parse(response.body)
@@ -49,8 +48,7 @@ class ClientBarriersControllerTest < ActionDispatch::IntegrationTest
         afterCreatedAt: first_page["nextCursor"]["afterCreatedAt"],
         afterId: first_page["nextCursor"]["afterId"]
       },
-      headers: { "Authorization" => "Bearer barrier-records-shared-token" },
-      as: :json
+      headers: { "Authorization" => "Bearer barrier-records-shared-token" }
 
     assert_response :success
     second_page = JSON.parse(response.body)
@@ -69,8 +67,7 @@ class ClientBarriersControllerTest < ActionDispatch::IntegrationTest
     ].each do |params|
       get "/getClientBarrierRecordsByDate",
         params: params,
-        headers: { "Authorization" => "Bearer barrier-records-validation-token" },
-        as: :json
+        headers: { "Authorization" => "Bearer barrier-records-validation-token" }
       assert_response :unprocessable_entity
     end
   end

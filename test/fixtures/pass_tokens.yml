@@ -2,16 +2,12 @@
 
 one:
   admin_password: MyString
-  string: MyString
   regular_password: MyString
-  string: MyString
   api_token: MyString
-  string: MyString
+  volunteer_password: MyString
 
 two:
   admin_password: MyString
-  string: MyString
   regular_password: MyString
-  string: MyString
   api_token: MyString
-  string: MyString
+  volunteer_password: MyString

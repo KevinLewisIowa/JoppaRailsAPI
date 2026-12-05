@@ -53,8 +53,7 @@ class ClientVitalRecordsControllerTest < ActionDispatch::IntegrationTest
 
     get "/getClientVitalRecordsByDate",
       params: { fromDate: "2026-01-01", toDate: "2026-12-31", pageSize: "1" },
-      headers: { "Authorization" => "Bearer #{token.token}" },
-      as: :json
+      headers: { "Authorization" => "Bearer #{token.token}" }
 
     assert_response :success
     first_page = JSON.parse(response.body)
@@ -72,8 +71,7 @@ class ClientVitalRecordsControllerTest < ActionDispatch::IntegrationTest
         afterEnteredOn: first_page["nextCursor"]["afterEnteredOn"],
         afterId: first_page["nextCursor"]["afterId"]
       },
-      headers: { "Authorization" => "Bearer #{token.token}" },
-      as: :json
+      headers: { "Authorization" => "Bearer #{token.token}" }
 
     assert_response :success
     second_page = JSON.parse(response.body)
@@ -98,7 +96,7 @@ class ClientVitalRecordsControllerTest < ActionDispatch::IntegrationTest
       { fromDate: "2026-01-01", toDate: "2026-12-31", pageSize: "501" },
       { fromDate: "2026-01-01", toDate: "2026-12-31", pageSize: "0" }
     ].each do |params|
-      get "/getClientVitalRecordsByDate", params: params, headers: headers, as: :json
+      get "/getClientVitalRecordsByDate", params: params, headers: headers
       assert_response :unprocessable_entity
     end
   end
@@ -106,6 +104,7 @@ class ClientVitalRecordsControllerTest < ActionDispatch::IntegrationTest
   test "unauthenticated requests cannot create vital records" do
     post "/client_vital_records",
       params: { client_vital_record: { client_id: 1, document_type: "ID", entered_on: Date.current } },
+      headers: { "Authorization" => "" },
       as: :json
 
     assert_response :unauthorized
