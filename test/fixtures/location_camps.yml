@@ -1,11 +1,13 @@
 # Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
+  route: one
   name: MyString
   location_id: 1
   is_active: false
 
 two:
+  route: two
   name: MyString
   location_id: 1
   is_active: false

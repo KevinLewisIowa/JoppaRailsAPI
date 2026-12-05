@@ -2,12 +2,12 @@
 
 one:
   client_id: 1
-  camping_equipment_id: 1
+  camping_equipment: one
   date_given: 2018-04-14
   has_returned: false
 
 two:
   client_id: 1
-  camping_equipment_id: 1
+  camping_equipment: two
   date_given: 2018-04-14
   has_returned: false

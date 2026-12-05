@@ -1,9 +1,11 @@
 # Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  route_instance_id: 1
+  route_instance: one
+  heater: one
   is_checked_out: false
 
 two:
-  route_instance_id: 1
+  route_instance: two
+  heater: two
   is_checked_out: false

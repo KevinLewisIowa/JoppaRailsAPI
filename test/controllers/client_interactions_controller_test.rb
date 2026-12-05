@@ -12,7 +12,7 @@ class ClientInteractionsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create client_interaction" do
     assert_difference('ClientInteraction.count') do
-      post client_interactions_url, params: { client_interaction: { client_id: @client_interaction.client_id, location_id: @client_interaction.location_id, serviced: @client_interaction.serviced } }, as: :json
+      post client_interactions_url, params: { client_interaction: { client_id: @client_interaction.client_id, location_camp_id: @client_interaction.location_camp_id, serviced: @client_interaction.serviced } }, as: :json
     end
 
     assert_response 201
@@ -24,7 +24,7 @@ class ClientInteractionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update client_interaction" do
-    patch client_interaction_url(@client_interaction), params: { client_interaction: { client_id: @client_interaction.client_id, location_id: @client_interaction.location_id, serviced: @client_interaction.serviced } }, as: :json
+    patch client_interaction_url(@client_interaction), params: { client_interaction: { client_id: @client_interaction.client_id, location_camp_id: @client_interaction.location_camp_id, serviced: @client_interaction.serviced } }, as: :json
     assert_response 200
   end
 

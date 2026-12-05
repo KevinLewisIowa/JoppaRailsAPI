@@ -2,8 +2,8 @@
 
 one:
   client_id: 1
-  heater_id: 
+  heater: one
 
 two:
-  client_id: 1
-  heater_id: 
+  client_id: 2
+  heater: two

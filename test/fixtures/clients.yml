@@ -1,19 +1,27 @@
 # Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  preferredName: MyString
-  isVeteran: false
-  birthDate: 2018-04-14
-  isAfterCare: false
-  shoeSize: MyString
+  id: 1
+  first_name: Fixture
+  middle_name: One
+  last_name: Client
+  preferred_name: MyString
+  is_veteran: false
+  birth_date: 2018-04-14
+  is_aftercare: false
+  shoe_size: MyString
   phone: MyString
-  joppaApartmentNumber: MyString
+  joppa_apartment_number: MyString
 
 two:
-  preferredName: MyString
-  isVeteran: false
-  birthDate: 2018-04-14
-  isAfterCare: false
-  shoeSize: MyString
+  id: 2
+  first_name: Fixture
+  middle_name: Two
+  last_name: Client
+  preferred_name: MyString
+  is_veteran: false
+  birth_date: 2018-04-14
+  is_aftercare: false
+  shoe_size: MyString
   phone: MyString
-  joppaApartmentNumber: MyString
+  joppa_apartment_number: MyString

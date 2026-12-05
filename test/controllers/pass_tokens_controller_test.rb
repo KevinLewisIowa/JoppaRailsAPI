@@ -12,7 +12,7 @@ class PassTokensControllerTest < ActionDispatch::IntegrationTest
 
   test "should create pass_token" do
     assert_difference('PassToken.count') do
-      post pass_tokens_url, params: { pass_token: { admin_password: @pass_token.admin_password, api_token: @pass_token.api_token, regular_password: @pass_token.regular_password, string: @pass_token.string, string: @pass_token.string, string: @pass_token.string } }, as: :json
+      post pass_tokens_url, params: { pass_token: { admin_password: @pass_token.admin_password, api_token: @pass_token.api_token, regular_password: @pass_token.regular_password, volunteer_password: @pass_token.volunteer_password } }, as: :json
     end
 
     assert_response 201
@@ -24,12 +24,12 @@ class PassTokensControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update pass_token" do
-    patch pass_token_url(@pass_token), params: { pass_token: { admin_password: @pass_token.admin_password, api_token: @pass_token.api_token, regular_password: @pass_token.regular_password, string: @pass_token.string, string: @pass_token.string, string: @pass_token.string } }, as: :json
+    patch pass_token_url(@pass_token), params: { pass_token: { admin_password: @pass_token.admin_password, api_token: @pass_token.api_token, regular_password: @pass_token.regular_password, volunteer_password: @pass_token.volunteer_password } }, as: :json
     assert_response 200
   end
 
-  test "should destroy pass_token" do
-    assert_difference('PassToken.count', -1) do
+  test "should not destroy pass_token" do
+    assert_no_difference('PassToken.count') do
       delete pass_token_url(@pass_token), as: :json
     end
 

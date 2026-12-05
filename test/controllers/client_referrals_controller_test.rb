@@ -12,7 +12,7 @@ class ClientReferralsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create client_referral" do
     assert_difference('ClientReferral.count') do
-      post client_referrals_url, params: { client_referral: { notes: @client_referral.notes, quantity: @client_referral.quantity, referral_type: @client_referral.referral_type } }, as: :json
+      post client_referrals_url, params: { client_referral: { client_id: @client_referral.client_id, notes: @client_referral.notes, quantity: @client_referral.quantity, referral_type: @client_referral.referral_type } }, as: :json
     end
 
     assert_response 201
@@ -24,7 +24,7 @@ class ClientReferralsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update client_referral" do
-    patch client_referral_url(@client_referral), params: { client_referral: { notes: @client_referral.notes, quantity: @client_referral.quantity, referral_type: @client_referral.referral_type } }, as: :json
+    patch client_referral_url(@client_referral), params: { client_referral: { client_id: @client_referral.client_id, notes: @client_referral.notes, quantity: @client_referral.quantity, referral_type: @client_referral.referral_type } }, as: :json
     assert_response 200
   end
 

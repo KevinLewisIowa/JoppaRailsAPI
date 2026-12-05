@@ -2,7 +2,7 @@
 
 one:
   client_id: 1
-  type: 
+  tent_type:
   condition: MyString
   date_given: 2021-12-09 02:18:32
   given_by: MyString
@@ -11,8 +11,8 @@ one:
   rejected: false
 
 two:
-  client_id: 1
-  type: 
+  client_id: 2
+  tent_type:
   condition: MyString
   date_given: 2021-12-09 02:18:32
   given_by: MyString

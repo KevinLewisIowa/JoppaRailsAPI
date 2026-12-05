@@ -12,7 +12,7 @@ class RoutesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create route" do
     assert_difference('Route.count') do
-      post routes_url, params: { route: { city: @route.city, is_active: @route.is_active, name: @route.name } }, as: :json
+      post routes_url, params: { route: { region: @route.region, is_active: @route.is_active, name: @route.name } }, as: :json
     end
 
     assert_response 201
@@ -24,7 +24,7 @@ class RoutesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update route" do
-    patch route_url(@route), params: { route: { city: @route.city, is_active: @route.is_active, name: @route.name } }, as: :json
+    patch route_url(@route), params: { route: { region: @route.region, is_active: @route.is_active, name: @route.name } }, as: :json
     assert_response 200
   end
 

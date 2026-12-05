@@ -12,7 +12,7 @@ class RouteInstanceHeaterInteractionsControllerTest < ActionDispatch::Integratio
 
   test "should create route_instance_heater_interaction" do
     assert_difference('RouteInstanceHeaterInteraction.count') do
-      post route_instance_heater_interactions_url, params: { route_instance_heater_interaction: { is_checked_out: @route_instance_heater_interaction.is_checked_out, route_instance_id: @route_instance_heater_interaction.route_instance_id } }, as: :json
+      post route_instance_heater_interactions_url, params: { route_instance_heater_interaction: { heater_id: @route_instance_heater_interaction.heater_id, is_checked_out: @route_instance_heater_interaction.is_checked_out, route_instance_id: @route_instance_heater_interaction.route_instance_id } }, as: :json
     end
 
     assert_response 201

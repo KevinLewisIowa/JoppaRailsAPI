@@ -12,7 +12,7 @@ class ClientCaseworkersControllerTest < ActionDispatch::IntegrationTest
 
   test "should create client_caseworker" do
     assert_difference('ClientCaseworker.count') do
-      post client_caseworkers_url, params: { client_caseworker: { email: @client_caseworker.email, name: @client_caseworker.name, notes: @client_caseworker.notes, organization: @client_caseworker.organization, phone: @client_caseworker.phone } }, as: :json
+      post client_caseworkers_url, params: { client_caseworker: { client_id: @client_caseworker.client_id, email: @client_caseworker.email, name: @client_caseworker.name, notes: @client_caseworker.notes, organization: @client_caseworker.organization, phone: @client_caseworker.phone } }, as: :json
     end
 
     assert_response 201
@@ -24,7 +24,7 @@ class ClientCaseworkersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update client_caseworker" do
-    patch client_caseworker_url(@client_caseworker), params: { client_caseworker: { email: @client_caseworker.email, name: @client_caseworker.name, notes: @client_caseworker.notes, organization: @client_caseworker.organization, phone: @client_caseworker.phone } }, as: :json
+    patch client_caseworker_url(@client_caseworker), params: { client_caseworker: { client_id: @client_caseworker.client_id, email: @client_caseworker.email, name: @client_caseworker.name, notes: @client_caseworker.notes, organization: @client_caseworker.organization, phone: @client_caseworker.phone } }, as: :json
     assert_response 200
   end
 

@@ -15,7 +15,7 @@ class ClientHomelessHistoriesControllerTest < ActionDispatch::IntegrationTest
     ClientHomelessHistory.create!(client_id: 2, first_time_homeless: true, date_became_homeless: Date.parse('2024-01-20'), note: 'other client')
     ClientHomelessHistory.create!(client_id: 1, first_time_homeless: true, date_became_homeless: Date.parse('2024-02-01'), note: 'outside range')
 
-    get client_homeless_histories_url, params: { fromDate: '2024-01-01', toDate: '2024-01-31', client_id: '1' }, as: :json
+    get client_homeless_histories_url, params: { fromDate: '2024-01-01', toDate: '2024-01-31', client_id: '1' }
 
     assert_response :success
     response_ids = JSON.parse(response.body).map { |history| history['id'] }
@@ -26,7 +26,7 @@ class ClientHomelessHistoriesControllerTest < ActionDispatch::IntegrationTest
     in_range_history = ClientHomelessHistory.create!(client_id: 1, first_time_homeless: true, date_became_homeless: Date.parse('2024-01-15'), note: 'first client')
     other_client_history = ClientHomelessHistory.create!(client_id: 2, first_time_homeless: true, date_became_homeless: Date.parse('2024-01-20'), note: 'second client')
 
-    get client_homeless_histories_url, params: { fromDate: '2024-01-01', toDate: '2024-01-31', clientId: 'ALLCLIENTS' }, as: :json
+    get client_homeless_histories_url, params: { fromDate: '2024-01-01', toDate: '2024-01-31', clientId: 'ALLCLIENTS' }
 
     assert_response :success
     response_ids = JSON.parse(response.body).map { |history| history['id'] }

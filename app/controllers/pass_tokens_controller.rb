@@ -84,6 +84,6 @@ class PassTokensController < ApplicationController
 
     # Only allow a trusted parameter "white list" through.
     def pass_token_params
-      params.require(:pass_token).permit(:admin_password, :string, :regular_password, :string, :volunteer_password, :string, :api_token, :string)
+      params.require(:pass_token).permit(:admin_password, :regular_password, :volunteer_password, :api_token)
     end
 end
