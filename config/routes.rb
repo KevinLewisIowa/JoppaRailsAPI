@@ -111,6 +111,7 @@ Rails.application.routes.draw do
   get       'getClientAttendanceForRoute' => 'client_interactions#getClientAttendanceForRoute'
   get       'client_referrals_report' => 'client_referrals#client_referrals_report'
   get       'updateHeaterClient'    => 'heaters#updateHeaterClient'
+  post      'clients/:client_id/loan_heater' => 'heaters#loan_to_client', as: :loan_heater_to_client
   get       'getHeatEquipmentPerRoute' => 'heaters#getHeatEquipmentPerRoute'
   get       'getHeatEquipmentPerRoute2' => 'heaters#getHeatEquipmentPerRoute2'
   get       'getHeatEquipmentPerRoute3' => 'heaters#getHeatEquipmentPerRoute3'

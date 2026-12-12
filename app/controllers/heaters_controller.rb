@@ -30,6 +30,30 @@ class HeatersController < ApplicationController
     end
   end
 
+  def loan_to_client
+    client = Client.find(params[:client_id])
+    heater = nil
+
+    Heater.transaction do
+      heater = Heater.create!(
+        heater_type_id: 1,
+        serial_number: "Heater",
+        heater_status_id: 2,
+        is_active: true,
+        current_client_id: client.id
+      )
+      ClientHeaterInteraction.create!(
+        client_id: client.id,
+        heater_id: heater.id,
+        status_id: 2
+      )
+    end
+
+    render json: heater, status: :created, location: heater
+  rescue ActiveRecord::RecordInvalid => error
+    render json: error.record.errors, status: :unprocessable_entity
+  end
+
   # PATCH/PUT /heaters/1
   def update
     if @heater.update(heater_params)
