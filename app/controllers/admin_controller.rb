@@ -6,7 +6,7 @@ class AdminController < ApplicationController
     .joins('JOIN routes as r on r.id = lc.route_id')
     .select('r.name, sum(clients.number_meals) as totalNumberMeals')
     .where('clients.current_camp_id IS NOT NULL AND clients.current_camp_id > 0 AND clients.current_camp_id <> 449 AND
-        r.is_active = ? AND lc.is_active = ?', true, true)
+        r.is_active = ? AND lc.is_active = ? AND (r.is_aftercare IS NULL OR r.is_aftercare = FALSE)', true, true)
     .group('r.name')
     
     render json: @routeMeals 
