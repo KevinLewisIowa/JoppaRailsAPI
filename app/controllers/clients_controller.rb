@@ -251,17 +251,25 @@ class ClientsController < ApplicationController
 
     unless query.blank?
       search_term = "%#{query}%"
-      clients = clients.where(
-        "concat_ws(' ', clients.first_name, clients.middle_name, clients.last_name) ILIKE :term " \
-        "OR concat_ws(' ', clients.preferred_name, clients.last_name) ILIKE :term " \
-        "OR COALESCE(clients.phone, '') ILIKE :term " \
-        "OR COALESCE(clients.birth_date::text, '') ILIKE :term " \
-        "OR COALESCE(clients.status, '') ILIKE :term " \
-        "OR COALESCE(clients.last_interaction_date::text, '') ILIKE :term " \
-        "OR COALESCE(lc.name, '') ILIKE :term " \
-        "OR COALESCE(r.name, '') ILIKE :term",
-        term: search_term
-      )
+      search_conditions = [
+        "concat_ws(' ', clients.first_name, clients.middle_name, clients.last_name) ILIKE :term",
+        "concat_ws(' ', clients.first_name, clients.last_name) ILIKE :term",
+        "concat_ws(' ', clients.preferred_name, clients.last_name) ILIKE :term",
+        "COALESCE(clients.phone, '') ILIKE :term",
+        "COALESCE(clients.birth_date::text, '') ILIKE :term",
+        "COALESCE(clients.status, '') ILIKE :term",
+        "COALESCE(clients.last_interaction_date::text, '') ILIKE :term",
+        "COALESCE(lc.name, '') ILIKE :term",
+        "COALESCE(r.name, '') ILIKE :term",
+        "CAST(clients.id AS text) ILIKE :term"
+      ]
+      search_params = { term: search_term }
+      phone_digits = query.gsub(/\D/, '')
+      unless phone_digits.empty?
+        search_conditions << "REGEXP_REPLACE(COALESCE(clients.phone, ''), '[^0-9]', '', 'g') ILIKE :phone_term"
+        search_params[:phone_term] = "%#{phone_digits}%"
+      end
+      clients = clients.where(search_conditions.join(' OR '), search_params)
     end
 
     total = clients.distinct.count('clients.id')

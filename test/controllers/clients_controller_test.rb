@@ -10,6 +10,23 @@ class ClientsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "should search paginated clients by full name, formatted phone number, and ID" do
+    @client.update!(
+      first_name: 'SearchFirst',
+      middle_name: 'SearchMiddle',
+      last_name: 'SearchLast',
+      phone: '(515) 555-0199'
+    )
+
+    ['SearchFirst SearchLast', '5155550199', @client.id.to_s].each do |query|
+      get '/getPaginatedClients', params: { query: query }, as: :json
+
+      assert_response :success
+      client_ids = JSON.parse(response.body).fetch('clients').map { |client| client['id'] }
+      assert_includes client_ids, @client.id, "Expected search for #{query.inspect} to include the client"
+    end
+  end
+
   test "should create client" do
     assert_difference('Client.count') do
       post clients_url, params: { client: { first_name: 'Created', last_name: 'Test', birth_date: @client.birth_date, is_aftercare: @client.is_aftercare, is_veteran: @client.is_veteran, joppa_apartment_number: @client.joppa_apartment_number, phone: @client.phone, preferred_name: @client.preferred_name, shoe_size: @client.shoe_size } }, as: :json
