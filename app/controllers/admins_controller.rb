@@ -73,12 +73,19 @@ class AdminsController < ApplicationController
 
   # POST /admins/:id/reset_password
   def reset_password
+    unless params[:confirm_email].to_s.strip.casecmp?(@admin.email)
+      return render json: {
+        message: "Confirmation email must match the target admin account."
+      }, status: :unprocessable_entity
+    end
+
     temp_password = @admin.generate_temp_password
     @admin.password = temp_password
     @admin.password_confirmation = temp_password
     @admin.requires_password_change = true
 
     if @admin.save
+      AdminToken.where(admin_id: @admin.id).delete_all
       AdminAuditLog.create(
         admin_id: current_admin.id,
         action: :admin_reset_password,

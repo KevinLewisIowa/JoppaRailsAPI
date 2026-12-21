@@ -46,4 +46,72 @@ class AdminsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unauthorized
     assert other_admin.reload.authenticate('OtherPass1!')
   end
+
+  test 'super admin must confirm the target email before resetting a password' do
+    super_admin = Admin.create!(
+      email: 'super-admin@example.com',
+      password: 'SuperAdmin1!Pass',
+      password_confirmation: 'SuperAdmin1!Pass',
+      role: :super_admin,
+      active: true
+    )
+    super_admin_token = AdminToken.create!(
+      admin: super_admin,
+      token: SecureRandom.hex(16),
+      expires_at: 1.day.from_now
+    )
+    target_admin = Admin.create!(
+      email: 'target-admin@example.com',
+      password: 'TargetAdmin1!Pass',
+      password_confirmation: 'TargetAdmin1!Pass',
+      role: :admin,
+      active: true
+    )
+    post "/admins/#{target_admin.id}/reset_password",
+      params: { confirm_email: 'someone-else@example.com' },
+      headers: { 'Authorization' => "Bearer #{super_admin_token.token}" },
+      as: :json
+
+    assert_response :unprocessable_entity
+    assert target_admin.reload.authenticate('TargetAdmin1!Pass')
+  end
+
+  test 'super admin can reset a password after confirming the target email' do
+    super_admin = Admin.create!(
+      email: 'super-admin@example.com',
+      password: 'SuperAdmin1!Pass',
+      password_confirmation: 'SuperAdmin1!Pass',
+      role: :super_admin,
+      active: true
+    )
+    super_admin_token = AdminToken.create!(
+      admin: super_admin,
+      token: SecureRandom.hex(16),
+      expires_at: 1.day.from_now
+    )
+    target_admin = Admin.create!(
+      email: 'target-admin@example.com',
+      password: 'TargetAdmin1!Pass',
+      password_confirmation: 'TargetAdmin1!Pass',
+      role: :admin,
+      active: true
+    )
+    target_token = AdminToken.create!(
+      admin: target_admin,
+      token: SecureRandom.hex(16),
+      expires_at: 1.day.from_now
+    )
+
+    post "/admins/#{target_admin.id}/reset_password",
+      params: { confirm_email: ' TARGET-ADMIN@example.com ' },
+      headers: { 'Authorization' => "Bearer #{super_admin_token.token}" },
+      as: :json
+
+    assert_response :success
+    response_body = response.parsed_body
+    assert_equal 'target-admin@example.com', response_body.dig('admin', 'email')
+    assert response_body['temp_password'].present?
+    assert response_body.dig('admin', 'requires_password_change')
+    assert_not AdminToken.exists?(id: target_token.id)
+  end
 end
